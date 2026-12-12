@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbefe6" />
+  <title>Меню</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+    <span class="deco d1">🍓</span>
+    <span class="deco d2">✨</span>
+    <span class="deco d3">🌸</span>
+    <span class="deco d4">💗</span>
+    <span class="deco d5">🧁</span>
+    <span class="deco d6">✨</span>
+    <span class="deco d7">🍒</span>
+    <span class="deco d8">🌷</span>
+  </div>
+
+  <header class="topbar glass">
+    <div class="topbar-in">
+      <span class="brand">🍓 <span class="brand-text">меню</span> 🍓</span>
+    </div>
+  </header>
+
+  <!-- Кнопка корзины: на компьютере справа в верхней полосе, на телефоне внизу.
+       Стоит вне header: стекло шапки ломало бы position: fixed. -->
+  <button class="cart-fab glass" id="cartFab" type="button" aria-label="Открыть корзину">
+    <span class="fab-icon">🧺</span>
+    <span class="fab-text">Корзина</span>
+    <span class="fab-count" id="cartCount">0</span>
+  </button>
+
+  <div class="layout">
+    <aside class="side" id="side" aria-label="Разделы меню">
+      <p class="side-label">Разделы</p>
+      <nav id="sideNav"></nav>
+    </aside>
+
+    <main>
+      <div class="page-head" id="pageHead">
+        <h1 id="title">что тебе приготовить?</h1>
+        <p id="subtitle"></p>
+      </div>
+      <section class="menu" id="menu" aria-label="Меню" aria-busy="true">
+        <div class="card skeleton" aria-hidden="true"><span class="sk-img"></span><span class="sk-line"></span><span class="sk-line short"></span></div>
+        <div class="card skeleton" aria-hidden="true"><span class="sk-img"></span><span class="sk-line"></span><span class="sk-line short"></span></div>
+        <div class="card skeleton" aria-hidden="true"><span class="sk-img"></span><span class="sk-line"></span><span class="sk-line short"></span></div>
+      </section>
+    </main>
+  </div>
+
+
+
+
+  <!-- Конструктор блюда -->
+  <div class="overlay" id="builderOverlay" hidden>
+    <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+      <button class="close" type="button" data-close aria-label="Закрыть">✕</button>
+      <div class="sheet-hero" id="builderMedia"></div>
+      <div class="sheet-head">
+        <div>
+          <h2 id="builderTitle"></h2>
+          <p class="muted" id="builderDesc"></p>
+        </div>
+      </div>
+      <form id="builderForm" class="sheet-body" novalidate>
+        <div id="builderGroups"></div>
+        <label class="field">
+          <span class="group-title">пожеланияяя??? <span class="hint">необязательно</span></span>
+          <textarea id="builderNote" rows="2" maxlength="300" placeholder="Например: побольше сыра 🧀"></textarea>
+        </label>
+        <p class="error" id="builderError" role="alert"></p>
+        <div class="sheet-foot">
+          <div class="qty" aria-label="Количество">
+            <button type="button" class="qty-btn" data-qty="-1" aria-label="Меньше">−</button>
+            <span id="builderQty">1</span>
+            <button type="button" class="qty-btn" data-qty="1" aria-label="Больше">+</button>
+          </div>
+          <button type="submit" class="btn primary">В корзину</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Корзина -->
+  <div class="overlay" id="cartOverlay" hidden>
+    <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <button class="close" type="button" data-close aria-label="Закрыть">✕</button>
+      <div class="sheet-head">
+        <span class="sheet-emoji">🧺</span>
+        <div>
+          <h2 id="cartTitle">заказик</h2>
+          <p class="muted" id="cartSummary"></p>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <ul class="cart-list" id="cartList"></ul>
+        <p class="empty" id="cartEmpty">пустоо</p>
+        <div id="cartActions">
+          <label class="field">
+            <span class="group-title">пожелания??</span>
+            <textarea id="orderComment" rows="2" maxlength="500" placeholder="Когда приготовить, настроение, что угодно 💌"></textarea>
+          </label>
+          <div class="cart-buttons">
+            <button type="button" class="btn primary tg" id="sendBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg>
+              отправить мне в тгшку 
+            </button>
+            <div class="row">
+              <button type="button" class="btn ghost" id="copyBtn">скопировать</button>
+              <button type="button" class="btn ghost danger" id="clearBtn">очистить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

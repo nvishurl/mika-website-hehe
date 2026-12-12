@@ -1,0 +1,7 @@
+# локальные настройки Claude Code, сайту не нужны
+.claude/
+
+# мусор Windows и macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
